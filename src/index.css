@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #070a0d;
+  --color-band: #0c1116;
+  --color-card: #10171e;
+  --color-panel: #090d11;
+  --color-node: #151f28;
+
+  --color-ink-primary: #eef3f7;
+  --color-ink-secondary: #9aa8b4;
+  --color-ink-editorial: #8e9fad;
+  --color-ink-tertiary: #8494a2;
+
+  --color-accent: #2dd4bf;
+  --color-accent-bright: #5eead4;
+  --color-accent-sky: #38bdf8;
+  --color-accent-amber: #fbbf24;
+  --color-accent-lip: #0f766e;
+
+  --color-status-ok: #34d399;
+  --color-status-err: #fca5a5;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #070a0d;
+  --bg2: #0c1116;
+  --card: #10171e;
+  --recess: #090d11;
+  --node: #151f28;
+
+  --border-subtle: rgba(226, 238, 246, 0.08);
+  --border-strong: rgba(226, 238, 246, 0.14);
+  --border-accent: rgba(45, 212, 191, 0.44);
+
+  --ink-primary: #eef3f7;
+  --ink-secondary: #9aa8b4;
+  --ink-editorial: #8e9fad;
+  --ink-tertiary: #8494a2;
+
+  --accent: #2dd4bf;
+  --accent-bright: #5eead4;
+  --accent-sky: #38bdf8;
+  --accent-amber: #fbbf24;
+  --accent-lip: #0f766e;
+  --cta-ink: #041413;
+
+  --status-ok: #34d399;
+  --status-err: #fca5a5;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.58;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars for dark consoles */
+.dark-scroll {
+  scrollbar-color: rgba(226, 238, 246, 0.16) #070a0d;
+  scrollbar-width: thin;
+}
+.dark-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dark-scroll::-webkit-scrollbar-track {
+  background: #070a0d;
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(226, 238, 246, 0.16);
+  border-radius: 999px;
+}
+.dark-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.4);
+}
+.dark-scroll::-webkit-scrollbar-corner {
+  background: #070a0d;
+}
+
+/* Architectural 64x64 grid masked radially */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(226, 238, 246, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 238, 246, 0.042) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 78% 72% at 64% 38%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 64% 38%, #000 18%, transparent 82%);
+}
+
+.bg-arch-grid-center {
+  background-image:
+    linear-gradient(to right, rgba(226, 238, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 238, 246, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 42%, #000 12%, transparent 84%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 42%, #000 12%, transparent 84%);
+}
+
+/* n8n workflow canvas dot grid */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(226, 238, 246, 0.095) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Elevated Steel Obsidian card material */
+.card-obsidian {
+  background: linear-gradient(180deg, #121a22 0%, #0d1319 100%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 rgba(226, 238, 246, 0.07);
+}
+
+/* Top specular hairline */
+.specular-top {
+  position: relative;
+}
+.specular-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 12% auto 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 238, 246, 0.24), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section-divider {
+  position: relative;
+}
+.section-divider::before {
+  content: "";
+  position: absolute;
+  inset: 0 6% auto 6%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 238, 246, 0.14), transparent);
+  pointer-events: none;
+}
+
+/* Electric Teal dome light behind CTA box */
+.cta-box {
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 0%, rgba(45, 212, 191, 0.16) 0%, rgba(56, 189, 248, 0.07) 40%, transparent 72%),
+    linear-gradient(180deg, #121a22 0%, #090d11 100%);
+  border: 1px solid rgba(226, 238, 246, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 238, 246, 0.14),
+    0 32px 80px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* Tactile 3D button (WCAG AAA #041413 on #5eead4 -> #14b8a6) */
+.btn-tactile,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #5eead4 0%, #14b8a6 100%);
+  color: #041413;
+  font-weight: 600;
+  border: 1px solid rgba(153, 246, 228, 0.34);
+  box-shadow:
+    0 10px 30px -8px rgba(45, 212, 191, 0.44),
+    0 3px 0 #0f766e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 140ms ease;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow:
+      0 14px 34px -8px rgba(45, 212, 191, 0.56),
+      0 4px 0 #0f766e,
+      inset 0 1px 0 rgba(255, 255, 255, 0.46);
+  }
+}
+
+.btn-tactile:active:not(:disabled),
+.btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    0 4px 14px -6px rgba(45, 212, 191, 0.4),
+    0 1px 0 #0f766e,
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.btn-tactile:disabled,
+.btn-primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Secondary Steel Obsidian button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #10171e;
+  color: #eef3f7;
+  font-weight: 500;
+  border: 1px solid rgba(226, 238, 246, 0.14);
+  box-shadow: inset 0 1px 0 rgba(226, 238, 246, 0.08);
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 140ms ease,
+    background-color 140ms ease;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover:not(:disabled) {
+    background: #151f28;
+    border-color: rgba(226, 238, 246, 0.26);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Glassmorphic floating telemetry cards */
+.glass-telemetry {
+  background: rgba(16, 23, 30, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 238, 246, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 238, 246, 0.12),
+    0 24px 48px -14px rgba(0, 0, 0, 0.74);
+}
+
+/* GPU-only keyframes for n8n connectors, ambient bob, live dot, and border beam */
+@keyframes n8sFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes n8sBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, var(--bob-z, 0px));
+  }
+  50% {
+    transform: translate3d(0, -4px, var(--bob-z, 0px));
+  }
+}
+
+@keyframes n8sPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes borderBeam {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.animate-n8s-flow {
+  stroke-dasharray: 6 6;
+  animation: n8sFlow 1.3s linear infinite;
+}
+
+.animate-n8s-pulse {
+  animation: n8sPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-n8s-bob {
+  animation: n8sBob 5.2s ease-in-out infinite;
+}
+
+.animate-border-beam {
+  animation: borderBeam var(--beam-duration, 6.5s) linear infinite;
+}
+
+/* 3D desktop-only perspective containers (strictly flat on mobile < 768px) */
+.hero-perspective-stage {
+  perspective: 1400px;
+}
+
+.showcase-perspective-stage {
+  perspective: 1100px;
+}
+
+/* Range input styling */
+input[type="range"].teal-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(226, 238, 246, 0.14);
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].teal-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #5eead4;
+  border: 2px solid #070a0d;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.38);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type="range"].teal-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].teal-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #5eead4;
+  border: 2px solid #070a0d;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.38);
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .hero-perspective-stage,
+  .showcase-perspective-stage {
+    perspective: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-n8s-flow,
+  .animate-n8s-pulse,
+  .animate-n8s-bob,
+  .animate-border-beam {
+    animation: none !important;
+  }
+
+  .btn-tactile,
+  .btn-primary,
+  .btn-secondary {
+    transition: none !important;
+  }
+}
