@@ -1,4 +1,4 @@
-import { Copy, Download, Mail, Send, SlidersHorizontal } from 'lucide-react';
+import { Bot, Copy, Download, Mail, Send, SlidersHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
 import type { Lang, ScopeState } from '../types';
 import { CONTENT } from '../data/content';
@@ -16,14 +16,20 @@ import {
   formatUsd,
   generateBriefText,
 } from '../lib/utils';
+import {
+  openTelegramChatLink,
+  sendBriefViaTelegramBot,
+  type TelegramContextState,
+} from '../lib/telegram';
 import { BorderBeam } from './BorderBeam';
 
 interface ClosingCtaProps {
   lang: Lang;
   scope: ScopeState;
+  tma?: TelegramContextState;
 }
 
-export function ClosingCta({ lang, scope }: ClosingCtaProps) {
+export function ClosingCta({ lang, scope, tma }: ClosingCtaProps) {
   const t = CONTENT[lang];
   const estimate = calculateScopeEstimate(scope);
   const briefText = generateBriefText(scope, lang);
@@ -82,11 +88,35 @@ export function ClosingCta({ lang, scope }: ClosingCtaProps) {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              {hasSelection && tma?.canSendData ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (sendBriefViaTelegramBot(scope, lang)) {
+                      toast.success(
+                        lang === 'es'
+                          ? 'Brief enviado a @LiebenJobs_bot.'
+                          : 'Brief sent to @LiebenJobs_bot.',
+                      );
+                    }
+                  }}
+                  className="btn-tactile min-h-[46px] rounded-xl px-5 text-sm"
+                >
+                  <Bot className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {lang === 'es' ? 'Enviar al bot' : 'Send to bot'}
+                  </span>
+                </button>
+              ) : null}
               {hasSelection ? (
                 <>
                   <a
                     href={buildBriefMailto(scope, lang)}
-                    className="btn-tactile min-h-[46px] rounded-xl px-5 text-sm"
+                    className={
+                      tma?.canSendData
+                        ? 'btn-secondary min-h-[46px] rounded-xl px-5 text-sm'
+                        : 'btn-tactile min-h-[46px] rounded-xl px-5 text-sm'
+                    }
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     <span>{lang === 'es' ? 'Enviar por correo' : 'Send via email'}</span>
@@ -95,6 +125,11 @@ export function ClosingCta({ lang, scope }: ClosingCtaProps) {
                     href={buildBriefTelegramUrl(scope, lang)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (openTelegramChatLink(buildBriefTelegramUrl(scope, lang))) {
+                        e.preventDefault();
+                      }
+                    }}
                     className="btn-secondary min-h-[46px] rounded-xl border-[#38bdf8]/35 px-5 text-sm hover:border-[#38bdf8]/65"
                   >
                     <Send className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />

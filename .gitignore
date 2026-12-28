@@ -7,3 +7,4 @@ dist/
 .env.*
 !.env.example
 PLAN_V4_NEON.md
+.vercel

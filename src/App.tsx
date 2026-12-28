@@ -8,11 +8,18 @@ import {
   parseScopeFromSearch,
   serializeScopeToSearch,
 } from './lib/utils';
+import {
+  detectTelegramContext,
+  hapticImpact,
+  initTelegramMiniApp,
+  type TelegramContextState,
+} from './lib/telegram';
 import { Navbar } from './components/Navbar';
 import { Hero3DBoard } from './components/Hero3DBoard';
 import { Showcases } from './components/Showcases';
 import { ScopeBuilder } from './components/ScopeBuilder';
 import { ProcessTimeline } from './components/ProcessTimeline';
+import { TelegramMiniBar } from './components/TelegramMiniBar';
 
 // Lazy-load below-the-fold sections for lean initial chunk
 const DataConsole = lazy(() => import('./components/DataConsole'));
@@ -39,6 +46,7 @@ function SectionFallback({ bg }: { bg: string }) {
 
 export function App() {
   const [lang, setLang] = useState<Lang>('es');
+  const [tmaCtx, setTmaCtx] = useState<TelegramContextState>(() => detectTelegramContext());
   const [scope, setScope] = useState<ScopeState>(() =>
     typeof window !== 'undefined'
       ? parseScopeFromSearch(window.location.search, INITIAL_SCOPE)
@@ -46,14 +54,25 @@ export function App() {
   );
 
   useEffect(() => {
+    const initialized = initTelegramMiniApp();
+    setTmaCtx(initialized);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
     document.title = CONTENT[lang].metaTitle;
   }, [lang]);
 
-  // Persist shareable scope state to URL query params without pushing history entries
+  // Persist shareable scope state while preserving Telegram Mini App query flags
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const nextSearch = serializeScopeToSearch(scope);
+    const currentParams = new URLSearchParams(window.location.search);
+    const nextParams = new URLSearchParams(serializeScopeToSearch(scope));
+    const tmaFlag = currentParams.get('tma');
+    const launchFlag = currentParams.get('launch');
+    if (tmaFlag) nextParams.set('tma', tmaFlag);
+    if (launchFlag) nextParams.set('launch', launchFlag);
+    const nextSearch = `?${nextParams.toString()}`;
     if (window.location.search !== nextSearch) {
       const nextUrl = `${window.location.pathname}${nextSearch}${window.location.hash}`;
       window.history.replaceState(null, '', nextUrl);
@@ -63,6 +82,7 @@ export function App() {
   const estimate = calculateScopeEstimate(scope);
 
   const handleAddServiceFromShowcase = (serviceId: ServiceId) => {
+    hapticImpact('light');
     setScope((prev) => ({
       ...prev,
       mode: 'project',
@@ -82,13 +102,17 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#070a0d] text-[#eef3f7]">
+      <div
+        className={`min-h-screen bg-[#070a0d] text-[#eef3f7] ${
+          tmaCtx.isTma ? 'pb-20 md:pb-0' : ''
+        }`}
+      >
         <Toaster
           theme="dark"
           richColors
           position="bottom-right"
-          offset={20}
-          mobileOffset={14}
+          offset={tmaCtx.isTma ? 84 : 20}
+          mobileOffset={tmaCtx.isTma ? 80 : 14}
           toastOptions={{
             style: {
               background: '#10171e',
@@ -100,12 +124,22 @@ export function App() {
           }}
         />
 
-        <Navbar lang={lang} onLangChange={setLang} briefCount={estimate.count} />
+        <Navbar
+          lang={lang}
+          onLangChange={setLang}
+          briefCount={estimate.count}
+          isTma={tmaCtx.isTma}
+        />
 
         <main>
           <Hero3DBoard lang={lang} />
           <Showcases lang={lang} onAddService={handleAddServiceFromShowcase} />
-          <ScopeBuilder lang={lang} scope={scope} onUpdateScope={setScope} />
+          <ScopeBuilder
+            lang={lang}
+            scope={scope}
+            onUpdateScope={setScope}
+            tma={tmaCtx}
+          />
           <Suspense fallback={<SectionFallback bg="bg-[#0c1116]" />}>
             <DataConsole lang={lang} />
           </Suspense>
@@ -117,9 +151,11 @@ export function App() {
             <FaqSection lang={lang} />
           </Suspense>
           <Suspense fallback={<SectionFallback bg="bg-[#0c1116]" />}>
-            <ClosingCta lang={lang} scope={scope} />
+            <ClosingCta lang={lang} scope={scope} tma={tmaCtx} />
           </Suspense>
         </main>
+
+        <TelegramMiniBar lang={lang} scope={scope} tma={tmaCtx} />
       </div>
     </MotionConfig>
   );

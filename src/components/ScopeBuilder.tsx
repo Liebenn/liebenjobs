@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
+  Bot,
   Check,
   Copy,
   Download,
@@ -40,12 +41,20 @@ import {
   formatUsd,
   generateBriefText,
 } from '../lib/utils';
+import {
+  hapticImpact,
+  hapticSelection,
+  openTelegramChatLink,
+  sendBriefViaTelegramBot,
+  type TelegramContextState,
+} from '../lib/telegram';
 import { SpotlightCard } from './SpotlightCard';
 
 interface ScopeBuilderProps {
   lang: Lang;
   scope: ScopeState;
   onUpdateScope: (updater: (prev: ScopeState) => ScopeState) => void;
+  tma?: TelegramContextState;
 }
 
 const PILL_SPRING = { type: 'spring' as const, stiffness: 420, damping: 34, mass: 0.8 };
@@ -61,7 +70,7 @@ const RAIL_OPTIONS: {
   { key: 'bitwage', short: { es: 'Bitwage', en: 'Bitwage' }, Icon: Landmark },
 ];
 
-export function ScopeBuilder({ lang, scope, onUpdateScope }: ScopeBuilderProps) {
+export function ScopeBuilder({ lang, scope, onUpdateScope, tma }: ScopeBuilderProps) {
   const t = CONTENT[lang];
   const reducedMotion = useReducedMotion();
   const [expandedService, setExpandedService] = useState<ServiceId | null>('landing');
@@ -71,10 +80,12 @@ export function ScopeBuilder({ lang, scope, onUpdateScope }: ScopeBuilderProps) 
   const hasSelection = scope.mode === 'monthly' || estimate.activeIds.length > 0;
 
   const setMode = (mode: BillingMode) => {
+    hapticSelection();
     onUpdateScope((prev) => ({ ...prev, mode }));
   };
 
   const toggleService = (id: ServiceId) => {
+    hapticImpact('light');
     onUpdateScope((prev) => ({
       ...prev,
       selectedServices: {
@@ -88,6 +99,7 @@ export function ScopeBuilder({ lang, scope, onUpdateScope }: ScopeBuilderProps) 
   };
 
   const setTier = (id: ServiceId, tier: TierKey) => {
+    hapticSelection();
     onUpdateScope((prev) => ({
       ...prev,
       selectedServices: {
@@ -98,11 +110,30 @@ export function ScopeBuilder({ lang, scope, onUpdateScope }: ScopeBuilderProps) 
   };
 
   const setMonthlyPlan = (monthlyPlan: MonthlyPlanId) => {
+    hapticSelection();
     onUpdateScope((prev) => ({ ...prev, monthlyPlan }));
   };
 
   const setPaymentRail = (paymentRail: PaymentRailKey) => {
+    hapticSelection();
     onUpdateScope((prev) => ({ ...prev, paymentRail }));
+  };
+
+  const handleSendToBot = () => {
+    if (!hasSelection) return;
+    if (sendBriefViaTelegramBot(scope, lang)) {
+      toast.success(
+        lang === 'es'
+          ? 'Brief enviado a @LiebenJobs_bot.'
+          : 'Brief sent to @LiebenJobs_bot.',
+      );
+    } else {
+      toast.error(
+        lang === 'es'
+          ? 'Abre la app desde el botón del bot para enviar directo.'
+          : 'Open the app from the bot keyboard button to send directly.',
+      );
+    }
   };
 
   const handleCopy = async () => {
@@ -613,11 +644,26 @@ export function ScopeBuilder({ lang, scope, onUpdateScope }: ScopeBuilderProps) 
 
               {/* Actions */}
               <div className="mt-3.5 space-y-2">
+                {hasSelection && tma?.canSendData ? (
+                  <button
+                    type="button"
+                    onClick={handleSendToBot}
+                    className="btn-tactile flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 text-sm"
+                  >
+                    <Bot className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {lang === 'es' ? 'Enviar brief a @LiebenJobs_bot' : 'Send brief to @LiebenJobs_bot'}
+                    </span>
+                  </button>
+                ) : null}
                 {hasSelection ? (
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <a
                       href={buildBriefMailto(scope, lang)}
-                      className="btn-tactile flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-3.5 text-sm"
+                      className={cn(
+                        'flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-3.5 text-sm',
+                        tma?.canSendData ? 'btn-secondary' : 'btn-tactile',
+                      )}
                     >
                       <Mail className="h-4 w-4" aria-hidden="true" />
                       <span>{lang === 'es' ? 'Enviar correo' : 'Send email'}</span>
@@ -626,6 +672,11 @@ export function ScopeBuilder({ lang, scope, onUpdateScope }: ScopeBuilderProps) 
                       href={buildBriefTelegramUrl(scope, lang)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={(e) => {
+                        if (openTelegramChatLink(buildBriefTelegramUrl(scope, lang))) {
+                          e.preventDefault();
+                        }
+                      }}
                       className="btn-secondary flex min-h-[42px] items-center justify-center gap-2 rounded-xl border-[#38bdf8]/35 px-3.5 text-sm hover:border-[#38bdf8]/65"
                     >
                       <Send className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />

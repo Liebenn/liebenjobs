@@ -9,6 +9,7 @@ interface NavbarProps {
   lang: Lang;
   onLangChange: (lang: Lang) => void;
   briefCount: number;
+  isTma?: boolean;
 }
 
 const PILL_SPRING = { type: 'spring' as const, stiffness: 420, damping: 34, mass: 0.8 };
@@ -30,7 +31,7 @@ function BrandMark() {
   );
 }
 
-export function Navbar({ lang, onLangChange, briefCount }: NavbarProps) {
+export function Navbar({ lang, onLangChange, briefCount, isTma = false }: NavbarProps) {
   const t = CONTENT[lang];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -66,7 +67,7 @@ export function Navbar({ lang, onLangChange, briefCount }: NavbarProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full transition-colors duration-200',
+        'sticky top-0 z-50 w-full pt-[env(safe-area-inset-top)] transition-colors duration-200',
         scrolled
           ? 'border-b border-[#e2eef6]/[0.08] bg-[#070a0d]/88 backdrop-blur-xl'
           : 'border-b border-[#e2eef6]/[0.05] bg-[#070a0d]/72 backdrop-blur-md',
@@ -89,6 +90,11 @@ export function Navbar({ lang, onLangChange, briefCount }: NavbarProps) {
           <span className="font-display text-sm font-bold tracking-tight whitespace-nowrap sm:text-[15px]">
             LiebenJobs
           </span>
+          {isTma && (
+            <span className="font-mono-num hidden rounded-full border border-[#34d399]/35 bg-[#34d399]/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#34d399] sm:inline-flex">
+              Mini App
+            </span>
+          )}
         </a>
 
         {/* Desktop navigation */}
