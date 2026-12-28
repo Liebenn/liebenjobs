@@ -33,7 +33,7 @@ const WEB_URL = 'https://liebenjobs.vercel.app';
 const WEBAPP_KB_URL = `${WEB_URL}/?tma=1&launch=kb`;
 const WEBAPP_SCOPE_URL = `${WEB_URL}/?tma=1&launch=inline#alcance`;
 const WEBAPP_DEMOS_URL = `${WEB_URL}/?tma=1&launch=inline#demos`;
-const CHANNEL_URL = 'https://t.me/+Ph0c_iIrvVViNmEx';
+const CHANNEL_URL = 'https://t.me/LiebenJobs';
 const GITHUB_URL = 'https://github.com/Liebenn/liebenjobs';
 const CONTACT_EMAIL = 'liebenchamusca200@gmail.com';
 const CONTACT_TG = '@Amygdalae';
