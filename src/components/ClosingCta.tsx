@@ -6,6 +6,8 @@ import {
   buildBriefMailto,
   buildBriefTelegramUrl,
   calculateScopeEstimate,
+  CONTACT_BOT_HANDLE,
+  CONTACT_BOT_URL,
   CONTACT_EMAIL,
   CONTACT_TELEGRAM_HANDLE,
   CONTACT_TELEGRAM_URL,
@@ -144,6 +146,17 @@ export function ClosingCta({ lang, scope }: ClosingCtaProps) {
               >
                 Telegram: {CONTACT_TELEGRAM_HANDLE}
               </a>
+              <span aria-hidden="true" className="text-[#e2eef6]/20">
+                ·
+              </span>
+              <a
+                href={CONTACT_BOT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono-num text-[#34d399] underline-offset-4 hover:underline"
+              >
+                Bot: {CONTACT_BOT_HANDLE}
+              </a>
             </p>
           </div>
         </div>
@@ -270,6 +283,16 @@ export function ClosingCta({ lang, scope }: ClosingCtaProps) {
                     className="text-[#38bdf8] transition-colors hover:text-[#eef3f7]"
                   >
                     Telegram ({CONTACT_TELEGRAM_HANDLE})
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CONTACT_BOT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#34d399] transition-colors hover:text-[#eef3f7]"
+                  >
+                    Bot ({CONTACT_BOT_HANDLE})
                   </a>
                 </li>
               </ul>

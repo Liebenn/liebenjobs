@@ -7,6 +7,8 @@ import type { LeadRow } from '../data/leads';
 export const CONTACT_EMAIL = 'liebenchamusca200@gmail.com';
 export const CONTACT_TELEGRAM_HANDLE = '@Amygdalae';
 export const CONTACT_TELEGRAM_URL = 'https://t.me/Amygdalae';
+export const CONTACT_BOT_HANDLE = '@LiebenJobs_bot';
+export const CONTACT_BOT_URL = 'https://t.me/LiebenJobs_bot';
 
 export function buildBriefTelegramUrl(scope: ScopeState, lang: Lang): string {
   const text = generateBriefText(scope, lang).slice(0, 1200);
