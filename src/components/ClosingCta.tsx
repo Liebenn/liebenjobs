@@ -218,7 +218,7 @@ export function ClosingCta({ lang, scope }: ClosingCtaProps) {
               <ul className="mt-3 space-y-2.5 text-[13px] text-[#9aa8b4]">
                 <li>
                   <a href="#pagos" className="transition-colors hover:text-[#eef3f7]">
-                    Contra / LaborX
+                    LaborX Escrow
                   </a>
                 </li>
                 <li>

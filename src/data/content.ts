@@ -432,7 +432,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       emptyTitle: 'Sin entregables seleccionados',
       emptyHint: 'Activa al menos un servicio a la izquierda para calcular el precio y generar el brief.',
       rails: {
-        escrow: 'Contra / LaborX (USDC o USDT con escrow)',
+        escrow: 'LaborX (USDC o USDT con escrow)',
         request: 'Request Finance (Factura USDC/USDT)',
         bitwage: 'Bitwage (Transferencia bancaria ACH/SEPA)',
       },
@@ -579,7 +579,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           num: '02',
           title: 'Escrow o factura',
           timing: 'Inicio',
-          desc: 'Proteges el pago en Contra o LaborX (USDC/USDT), Request Finance o transferencia ACH/SEPA vía Bitwage.',
+          desc: 'Proteges el pago en LaborX (USDC/USDT), Request Finance o transferencia ACH/SEPA vía Bitwage.',
         },
         {
           num: '03',
@@ -607,7 +607,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         desc: 'Ideal para equipos remotos y proyectos internacionales que prefieren liquidación rápida sin comisiones bancarias altas.',
         rows: [
           { label: 'Redes', value: 'Solana, Polygon, Arbitrum, Base' },
-          { label: 'Escrow', value: 'Contra, LaborX' },
+          { label: 'Escrow', value: 'LaborX, Wallet directa' },
           { label: 'Factura cripto', value: 'Request Finance' },
           { label: 'Acreditación', value: 'Inmediata tras liberación' },
         ],
@@ -641,7 +641,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           q: '¿Cómo funciona el pago con escrow?',
-          a: 'Si usas Contra o LaborX, los fondos en USDC/USDT quedan en custodia hasta que revisas la entrega y apruebas el hito. También podemos facturar directamente con Request Finance o transferencia ACH/SEPA vía Bitwage.',
+          a: 'Si usas LaborX, los fondos en USDC/USDT quedan en custodia en smart contract hasta que revisas la entrega y apruebas el hito. También podemos facturar directamente con Request Finance (wallet a wallet) o transferencia ACH/SEPA vía Bitwage.',
         },
         {
           q: '¿Qué cubren las 2 rondas de revisión?',
@@ -867,7 +867,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       emptyTitle: 'No deliverables selected',
       emptyHint: 'Toggle at least one service on the left to calculate pricing and generate your brief.',
       rails: {
-        escrow: 'Contra / LaborX (USDC or USDT escrow)',
+        escrow: 'LaborX (USDC or USDT escrow)',
         request: 'Request Finance (USDC/USDT invoice)',
         bitwage: 'Bitwage (ACH/SEPA bank transfer)',
       },
@@ -1014,7 +1014,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           num: '02',
           title: 'Escrow or invoice',
           timing: 'Kickoff',
-          desc: 'Fund the milestone via Contra or LaborX (USDC/USDT), Request Finance, or ACH/SEPA via Bitwage.',
+          desc: 'Fund the milestone via LaborX (USDC/USDT), Request Finance, or ACH/SEPA via Bitwage.',
         },
         {
           num: '03',
@@ -1042,7 +1042,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         desc: 'Built for remote teams and international projects that prefer fast settlement without steep wire fees.',
         rows: [
           { label: 'Networks', value: 'Solana, Polygon, Arbitrum, Base' },
-          { label: 'Escrow', value: 'Contra, LaborX' },
+          { label: 'Escrow', value: 'LaborX, Direct Wallet' },
           { label: 'Crypto invoice', value: 'Request Finance' },
           { label: 'Settlement', value: 'Immediate upon release' },
         ],
@@ -1076,7 +1076,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           q: 'How does escrow payment work?',
-          a: 'With Contra or LaborX, USDC/USDT funds stay protected until you inspect the deliverable and approve the milestone. Direct invoicing is also available via Request Finance or Bitwage (ACH/SEPA).',
+          a: 'With LaborX, USDC/USDT funds stay protected in smart-contract escrow until you inspect the deliverable and approve the milestone. Direct wallet invoicing is also available via Request Finance or Bitwage (ACH/SEPA).',
         },
         {
           q: 'What do the 2 revision rounds cover?',
