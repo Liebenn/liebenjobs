@@ -224,6 +224,11 @@ export function ClosingCta({ lang, scope, tma }: ClosingCtaProps) {
                     {t.closing.serviceLinks.seo}
                   </a>
                 </li>
+                <li>
+                  <a href="#alcance" className="transition-colors hover:text-[#eef3f7]">
+                    {t.closing.serviceLinks.bot}
+                  </a>
+                </li>
               </ul>
             </div>
 

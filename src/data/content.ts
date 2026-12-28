@@ -239,6 +239,7 @@ export interface SiteContent {
       n8n: string;
       scraping: string;
       seo: string;
+      bot: string;
     };
     workflowFilename: string;
     copyright: string;
@@ -497,6 +498,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
             'Plan de acción priorizado (Alto, Medio, Bajo)',
           ],
         },
+        bot: {
+          title: 'Bot Telegram 24/7 + Mini App',
+          tagline: 'Catálogo, cotizador interactivo y alertas de leads en Vercel sin servidor propio.',
+          turnaround: '3 días',
+          baseLabel: 'Bot 24/7',
+          proLabel: 'Bot + Mini App',
+          baseDesc: 'Bot con comandos, webhook firmado y alertas instantáneas en tu Telegram.',
+          proDesc: 'Incluye Mini App personalizada + conexión a n8n, Sheets o CRM.',
+          deliverables: [
+            'Webhook serverless 24/7 gratis en Vercel (sin PC encendida)',
+            'Menú, comandos, captura de briefs y alertas directas',
+            'Mini App adaptada a tu marca con envío directo al bot',
+            'Secretos cifrados en entorno y guía de uso en mano',
+          ],
+        },
       },
       monthlyPlans: {
         maintenance: {
@@ -675,6 +691,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         n8n: 'Automatización n8n + IA',
         scraping: 'Scraping B2B',
         seo: 'Auditoría SEO Técnica',
+        bot: 'Bot Telegram + Mini App',
       },
       workflowFilename: 'lead-qualification-workflow.json',
       copyright: '© 2026 LiebenJobs.',
@@ -932,6 +949,21 @@ export const CONTENT: Record<Lang, SiteContent> = {
             'Action plan sorted by impact (High, Medium, Low)',
           ],
         },
+        bot: {
+          title: '24/7 Telegram Bot + Mini App',
+          tagline: 'Catalog, interactive quote builder, and lead alerts hosted free on Vercel.',
+          turnaround: '3 days',
+          baseLabel: '24/7 Bot',
+          proLabel: 'Bot + Mini App',
+          baseDesc: 'Webhook bot with commands, secret validation, and instant lead alerts.',
+          proDesc: 'Includes custom Mini App plus n8n, Sheets, or CRM handoff.',
+          deliverables: [
+            '24/7 serverless webhook on Vercel (no server or PC required)',
+            'Commands menu, brief intake, and instant owner alerts',
+            'Branded Mini App with native sendData brief submission',
+            'Encrypted environment secrets and handoff README',
+          ],
+        },
       },
       monthlyPlans: {
         maintenance: {
@@ -1110,6 +1142,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         n8n: 'n8n + AI Automation',
         scraping: 'B2B Scraping',
         seo: 'Technical SEO Audit',
+        bot: 'Telegram Bot + Mini App',
       },
       workflowFilename: 'lead-qualification-workflow.json',
       copyright: '© 2026 LiebenJobs.',

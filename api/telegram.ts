@@ -33,6 +33,7 @@ const WEB_URL = 'https://liebenjobs.vercel.app';
 const WEBAPP_KB_URL = `${WEB_URL}/?tma=1&launch=kb`;
 const WEBAPP_SCOPE_URL = `${WEB_URL}/?tma=1&launch=inline#alcance`;
 const WEBAPP_DEMOS_URL = `${WEB_URL}/?tma=1&launch=inline#demos`;
+const CHANNEL_URL = 'https://t.me/+Ph0c_iIrvVViNmEx';
 const GITHUB_URL = 'https://github.com/Liebenn/liebenjobs';
 const CONTACT_EMAIL = 'liebenchamusca200@gmail.com';
 const CONTACT_TG = '@Amygdalae';
@@ -43,8 +44,9 @@ const HELP_TEXT = [
   'Pulsa *Abrir LiebenJobs App* abajo para usar el cotizador interactivo, probar la demo 3D de n8n y enviarme tu brief directo sin salir de Telegram.',
   '',
   'O usa estos comandos:',
-  '• /precios — Servicios y tarifas fijas',
+  '• /precios — Servicios y tarifas fijas (incluye Bot + Mini App)',
   '• /demo — Probar demos interactivas en vivo',
+  '• /canal — Canal con demos y casos públicos',
   '• /brief — Plantilla rápida para pedir cotización',
   '• /contacto — Email, Telegram y web',
   '• /app — Mostrar botón de la Mini App',
@@ -59,10 +61,19 @@ const PRICES_TEXT = [
   '2. *Automatización n8n + IA* — `$350` (estándar) / `$750` (multi-canal)',
   '3. *Scraping y Leads B2B* — `$120` (250 filas) / `$280` (1,000 + script)',
   '4. *Auditoría SEO Técnica* — `$150` (informe) / `$280` (informe + arreglos)',
+  '5. *Bot Telegram 24/7 + Mini App* — `$350` (base) / `$500` (con n8n + alertas)',
   '',
   '💳 *Pagos aceptados:* USDC / USDT (LaborX escrow, Request Finance o wallet directa) y transferencia USD/EUR vía Bitwage.',
   '',
   'Usa el botón de abajo para calcular tu alcance exacto dentro de Telegram.',
+].join('\n');
+
+const CHANNEL_TEXT = [
+  '📣 *Canal oficial de portafolio LiebenJobs*',
+  '',
+  'Ahí tienes las demos reales (n8n + IA, scraping B2B, Bot + Mini App 24/7) y la tabla de precios fijos fijada.',
+  '',
+  `Entrar al canal: ${CHANNEL_URL}`,
 ].join('\n');
 
 const DEMO_TEXT = [
@@ -100,10 +111,31 @@ const CONTACT_TEXT = [
 const APP_KEYBOARD = {
   keyboard: [
     [{ text: 'Abrir LiebenJobs App', web_app: { url: WEBAPP_KB_URL } }],
-    [{ text: '/precios' }, { text: '/demo' }, { text: '/contacto' }],
+    [{ text: '/precios' }, { text: '/demo' }, { text: '/canal' }],
   ],
   resize_keyboard: true,
   is_persistent: true,
+};
+
+function sanitizeSource(raw: string): string {
+  return raw.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+}
+
+function buildAppKeyboard(source?: string): Record<string, unknown> {
+  const clean = source ? sanitizeSource(source) : '';
+  const url = clean ? `${WEBAPP_KB_URL}&src=${encodeURIComponent(clean)}` : WEBAPP_KB_URL;
+  return {
+    keyboard: [
+      [{ text: 'Abrir LiebenJobs App', web_app: { url } }],
+      [{ text: '/precios' }, { text: '/demo' }, { text: '/canal' }],
+    ],
+    resize_keyboard: true,
+    is_persistent: true,
+  };
+}
+
+const CHANNEL_INLINE = {
+  inline_keyboard: [[{ text: 'Abrir canal LiebenJobs', url: CHANNEL_URL }]],
 };
 
 const SCOPE_INLINE = {
@@ -233,6 +265,7 @@ async function handleWebAppData(
         .join('\n')
     : '';
   const goal = String(parsed.goal ?? '').trim().slice(0, 300);
+  const source = typeof parsed.source === 'string' ? sanitizeSource(parsed.source) : '';
 
   const confirmLines = [
     '✅ Brief recibido desde LiebenJobs Mini App',
@@ -255,6 +288,7 @@ async function handleWebAppData(
     const alertLines = [
       '🔔 NUEVO BRIEF (Mini App)',
       `De: ${username} (chat_id=${chatId})`,
+      ...(source ? [`Origen: ${source}`] : []),
       `Modalidad: ${mode}`,
       `Total: $${total} USD | Plazo: ${days} días`,
       `Pago: ${rail}`,
@@ -323,13 +357,29 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       return;
     }
 
-    const cmd = text.split(/\s+/)[0].split('@')[0].toLowerCase();
+    const parts = text.split(/\s+/);
+    const cmd = parts[0].split('@')[0].toLowerCase();
+    const startArg = cmd === '/start' && parts[1] ? sanitizeSource(parts[1]) : '';
+
     if (cmd === '/start' || cmd === '/help' || cmd === '/app') {
-      await sendMessage(token, chatId, HELP_TEXT, { replyMarkup: APP_KEYBOARD });
+      await sendMessage(token, chatId, HELP_TEXT, {
+        replyMarkup: buildAppKeyboard(startArg),
+      });
+      if (startArg && ownerChatId && String(chatId) !== ownerChatId) {
+        const username = formatSender(msg);
+        await sendMessage(
+          token,
+          ownerChatId,
+          `📍 Nueva visita en @LiebenJobs_bot\nOrigen: ${startArg}\nDe: ${username} (chat_id=${chatId})`,
+          { parseMode: null },
+        );
+      }
     } else if (cmd === '/precios' || cmd === '/prices') {
       await sendMessage(token, chatId, PRICES_TEXT, { replyMarkup: SCOPE_INLINE });
     } else if (cmd === '/demo' || cmd === '/demos') {
       await sendMessage(token, chatId, DEMO_TEXT, { replyMarkup: DEMO_INLINE });
+    } else if (cmd === '/canal' || cmd === '/channel') {
+      await sendMessage(token, chatId, CHANNEL_TEXT, { replyMarkup: CHANNEL_INLINE });
     } else if (cmd === '/brief') {
       await sendMessage(token, chatId, BRIEF_TEXT, { replyMarkup: SCOPE_INLINE });
     } else if (cmd === '/contacto' || cmd === '/contact') {

@@ -41,6 +41,7 @@ export const SERVICE_PRICING: Record<
   n8n: { base: 350, pro: 750, baseDays: 4, proDays: 6 },
   scraping: { base: 120, pro: 280, baseDays: 2, proDays: 3 },
   seo: { base: 150, pro: 280, baseDays: 3, proDays: 4 },
+  bot: { base: 350, pro: 500, baseDays: 3, proDays: 5 },
 };
 
 export const MONTHLY_PRICING: Record<MonthlyPlanId, number> = {
@@ -48,7 +49,7 @@ export const MONTHLY_PRICING: Record<MonthlyPlanId, number> = {
   execution: 950,
 };
 
-export const SERVICE_ORDER: ServiceId[] = ['landing', 'n8n', 'scraping', 'seo'];
+export const SERVICE_ORDER: ServiceId[] = ['landing', 'n8n', 'scraping', 'seo', 'bot'];
 
 export function calculateScopeEstimate(scope: ScopeState): ScopeEstimate {
   if (scope.mode === 'monthly') {
@@ -271,6 +272,7 @@ export function parseScopeFromSearch(search: string, fallback: ScopeState): Scop
       n8n: { enabled: false, tier: 'base' },
       scraping: { enabled: false, tier: 'base' },
       seo: { enabled: false, tier: 'base' },
+      bot: { enabled: false, tier: 'base' },
     };
 
     const sParam = params.get('s');
@@ -278,7 +280,13 @@ export function parseScopeFromSearch(search: string, fallback: ScopeState): Scop
       if (sParam.trim()) {
         for (const token of sParam.split(',')) {
           const [rawId, rawTier] = token.split(':');
-          if (rawId === 'landing' || rawId === 'n8n' || rawId === 'scraping' || rawId === 'seo') {
+          if (
+            rawId === 'landing' ||
+            rawId === 'n8n' ||
+            rawId === 'scraping' ||
+            rawId === 'seo' ||
+            rawId === 'bot'
+          ) {
             selectedServices[rawId] = {
               enabled: true,
               tier: rawTier === 'pro' ? 'pro' : 'base',

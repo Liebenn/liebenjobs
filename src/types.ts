@@ -1,6 +1,6 @@
 export type Lang = 'es' | 'en';
 export type BillingMode = 'project' | 'monthly';
-export type ServiceId = 'landing' | 'n8n' | 'scraping' | 'seo';
+export type ServiceId = 'landing' | 'n8n' | 'scraping' | 'seo' | 'bot';
 export type TierKey = 'base' | 'pro';
 export type MonthlyPlanId = 'maintenance' | 'execution';
 export type PaymentRailKey = 'escrow' | 'request' | 'bitwage';

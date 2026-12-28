@@ -62,6 +62,7 @@ export interface LiebenJobsBriefPayload {
   paymentRail: ScopeState['paymentRail'];
   deliverables: string[];
   goal: string;
+  source?: string;
   briefText: string;
 }
 
@@ -170,6 +171,12 @@ export function buildBriefPayload(scope: ScopeState, lang: Lang): LiebenJobsBrie
           return `${svc.title} [${tier === 'base' ? svc.baseLabel : svc.proLabel}]`;
         });
 
+  const rawSrc =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('src') ?? ''
+      : '';
+  const source = rawSrc.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+
   return {
     type: 'liebenjobs_brief',
     lang,
@@ -179,6 +186,7 @@ export function buildBriefPayload(scope: ScopeState, lang: Lang): LiebenJobsBrie
     paymentRail: scope.paymentRail,
     deliverables,
     goal: scope.projectGoal.trim().slice(0, 300),
+    ...(source ? { source } : {}),
     // Telegram sendData payload hard limit is 4096 bytes
     briefText: generateBriefText(scope, lang).slice(0, 2200),
   };

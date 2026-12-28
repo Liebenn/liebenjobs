@@ -34,6 +34,7 @@ const INITIAL_SCOPE: ScopeState = {
     n8n: { enabled: false, tier: 'base' },
     scraping: { enabled: false, tier: 'base' },
     seo: { enabled: false, tier: 'base' },
+    bot: { enabled: false, tier: 'base' },
   },
   monthlyPlan: 'execution',
   paymentRail: 'escrow',
@@ -70,8 +71,10 @@ export function App() {
     const nextParams = new URLSearchParams(serializeScopeToSearch(scope));
     const tmaFlag = currentParams.get('tma');
     const launchFlag = currentParams.get('launch');
+    const srcFlag = currentParams.get('src');
     if (tmaFlag) nextParams.set('tma', tmaFlag);
     if (launchFlag) nextParams.set('launch', launchFlag);
+    if (srcFlag) nextParams.set('src', srcFlag);
     const nextSearch = `?${nextParams.toString()}`;
     if (window.location.search !== nextSearch) {
       const nextUrl = `${window.location.pathname}${nextSearch}${window.location.hash}`;
