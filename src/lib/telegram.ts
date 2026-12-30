@@ -171,10 +171,12 @@ export function buildBriefPayload(scope: ScopeState, lang: Lang): LiebenJobsBrie
           return `${svc.title} [${tier === 'base' ? svc.baseLabel : svc.proLabel}]`;
         });
 
-  const rawSrc =
+  const rawQuerySrc =
     typeof window !== 'undefined'
       ? new URLSearchParams(window.location.search).get('src') ?? ''
       : '';
+  const rawStartParam = getTelegramWebApp()?.initDataUnsafe?.start_param ?? '';
+  const rawSrc = rawQuerySrc || rawStartParam;
   const source = rawSrc.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
 
   return {

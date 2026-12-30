@@ -24,9 +24,16 @@ interface TelegramMessage {
   web_app_data?: { data?: string };
 }
 
+interface TelegramInlineQuery {
+  id?: string;
+  query?: string;
+  from?: TelegramUser;
+}
+
 interface TelegramUpdate {
   update_id?: number;
   message?: TelegramMessage;
+  inline_query?: TelegramInlineQuery;
 }
 
 const WEB_URL = 'https://liebenjobs.vercel.app';
@@ -299,6 +306,115 @@ async function handleWebAppData(
   }
 }
 
+const DIRECT_APP_URL = 'https://t.me/LiebenJobs_bot/app?startapp=inline';
+const INLINE_CARDS = [
+  {
+    id: 'quote',
+    keywords: 'cotizar quote app mini precios tarifa price',
+    title: 'LiebenJobs · Cotizador interactivo (Mini App)',
+    description: 'Precio fijo en 48–96 h · USDC/USDT o Bitwage · Sin mensualidad',
+    text:
+      'LiebenJobs · Cotizador a precio fijo (48–96 h)\n\n' +
+      'Calcula tu alcance en 1 minuto dentro de Telegram (Landing 72 h, n8n + IA, Scraping B2B, SEO o Bot + Mini App 24/7).\n' +
+      'Pagos: USDC/USDT (escrow o directo) o transferencia Bitwage.',
+    btnText: 'Abrir Mini App',
+    btnUrl: DIRECT_APP_URL,
+  },
+  {
+    id: 'bot',
+    keywords: 'bot telegram mini app vercel webhook 24/7',
+    title: 'Bot de Telegram 24/7 + Mini App ($350–$500)',
+    description: 'Sin servidor propio ni PC encendida · Alertas de leads al instante',
+    text:
+      'Bot de Telegram 24/7 + Mini App (precio fijo)\n\n' +
+      '• $350 base: bot en Vercel serverless gratis + webhook firmado + alertas\n' +
+      '• $500 completo: Mini App personalizada + conexión a n8n/Sheets/CRM\n' +
+      'Demo real en vivo: @LiebenJobs_bot',
+    btnText: 'Probar Mini App',
+    btnUrl: 'https://t.me/LiebenJobs_bot/app?startapp=inline_bot',
+  },
+  {
+    id: 'n8n',
+    keywords: 'n8n ia ai automatizacion workflow webhook crm leads',
+    title: 'Automatización n8n + IA ($350–$750)',
+    description: 'Calificación de leads, webhooks, alertas y JSON documentado',
+    text:
+      'Automatización n8n + IA a precio fijo\n\n' +
+      '• $350 estándar / $750 multi-canal (4 a 6 días)\n' +
+      '• Incluye flujo JSON documentado y pruebas reales\n' +
+      'Demo 3D interactiva: https://liebenjobs.vercel.app/#demos',
+    btnText: 'Cotizar flujo n8n',
+    btnUrl: 'https://t.me/LiebenJobs_bot/app?startapp=inline_n8n',
+  },
+  {
+    id: 'landing',
+    keywords: 'landing web pagina react tailwind conversion 72h',
+    title: 'Landing Page 72 h ($250–$450)',
+    description: 'Rápida, responsive, lista para convertir y desplegada en Vercel',
+    text:
+      'Landing Page 72 h a precio fijo\n\n' +
+      '• $250 (1 página) / $450 (multi-sección)\n' +
+      '• Diseño responsive, rápida y sin mensualidades\n' +
+      'Ejemplos y cotizador: https://liebenjobs.vercel.app',
+    btnText: 'Abrir cotizador',
+    btnUrl: 'https://t.me/LiebenJobs_bot/app?startapp=inline_landing',
+  },
+  {
+    id: 'scraping',
+    keywords: 'scraping leads b2b csv python seo auditoria audit',
+    title: 'Scraping B2B ($120–$280) · SEO ($150–$280)',
+    description: 'Listas CSV limpias y auditorías técnicas priorizadas en 48–72 h',
+    text:
+      'Datos B2B y SEO técnico a precio fijo\n\n' +
+      '• Scraping B2B: $120 (250 filas limpias) / $280 (1,000 + script Python)\n' +
+      '• Auditoría SEO Técnica: $150 (informe) / $280 (informe + arreglos)\n' +
+      'Muestra real: https://liebenjobs.vercel.app/#archivos',
+    btnText: 'Ver alcance y precios',
+    btnUrl: 'https://t.me/LiebenJobs_bot/app?startapp=inline_data',
+  },
+];
+
+async function handleInlineQuery(token: string, iq: TelegramInlineQuery): Promise<void> {
+  if (!iq.id) return;
+  const q = (iq.query ?? '').trim().toLowerCase();
+  const filtered = q
+    ? INLINE_CARDS.filter(
+        (c) =>
+          c.title.toLowerCase().includes(q) ||
+          c.description.toLowerCase().includes(q) ||
+          c.keywords.includes(q),
+      )
+    : INLINE_CARDS;
+  const items = (filtered.length > 0 ? filtered : INLINE_CARDS).map((c) => ({
+    type: 'article',
+    id: c.id,
+    title: c.title,
+    description: c.description,
+    input_message_content: {
+      message_text: c.text,
+      disable_web_page_preview: true,
+    },
+    reply_markup: {
+      inline_keyboard: [[{ text: c.btnText, url: c.btnUrl }]],
+    },
+  }));
+
+  await fetch(`https://api.telegram.org/bot${token}/answerInlineQuery`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      inline_query_id: iq.id,
+      results: items,
+      cache_time: 60,
+      is_personal: false,
+      button: {
+        text: 'Abrir LiebenJobs Bot',
+        start_parameter: 'inline',
+      },
+    }),
+  });
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -333,6 +449,16 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
         ? (JSON.parse(req.body) as TelegramUpdate)
         : ((req.body ?? {}) as TelegramUpdate);
   } catch {
+    res.status(200).json({ ok: true });
+    return;
+  }
+
+  if (update?.inline_query) {
+    try {
+      await handleInlineQuery(token, update.inline_query);
+    } catch {
+      // ACK cleanly
+    }
     res.status(200).json({ ok: true });
     return;
   }
