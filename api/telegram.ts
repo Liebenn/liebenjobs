@@ -70,7 +70,7 @@ const PRICES_TEXT = [
   '4. *Auditoría SEO Técnica* — `$150` (informe) / `$280` (informe + arreglos)',
   '5. *Bot Telegram 24/7 + Mini App* — `$350` (base) / `$500` (con n8n + alertas)',
   '',
-  '💳 *Pagos aceptados:* USDC / USDT (LaborX escrow, Request Finance o wallet directa) y transferencia USD/EUR vía Bitwage.',
+  '💳 *Pagos aceptados:* USDC / USDT (hitos 50/50, Request Finance o wallet directa) y transferencia USD/EUR vía Bitwage.',
   '',
   'Usa el botón de abajo para calcular tu alcance exacto dentro de Telegram.',
 ].join('\n');
@@ -157,7 +157,7 @@ const DEMO_INLINE = {
 };
 
 const RAIL_LABELS: Record<string, string> = {
-  escrow: 'LaborX Escrow (USDC/USDT)',
+  escrow: 'Hitos 50/50 (USDC/USDT)',
   request: 'Request Finance (USDC/USDT)',
   bitwage: 'Bitwage (USD/EUR bancario)',
 };

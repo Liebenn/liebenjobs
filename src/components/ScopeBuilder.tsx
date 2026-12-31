@@ -65,7 +65,7 @@ const RAIL_OPTIONS: {
   short: Record<Lang, string>;
   Icon: typeof ShieldCheck;
 }[] = [
-  { key: 'escrow', short: { es: 'Escrow', en: 'Escrow' }, Icon: ShieldCheck },
+  { key: 'escrow', short: { es: 'Hitos', en: 'Milestones' }, Icon: ShieldCheck },
   { key: 'request', short: { es: 'Request', en: 'Request' }, Icon: Receipt },
   { key: 'bitwage', short: { es: 'Bitwage', en: 'Bitwage' }, Icon: Landmark },
 ];

@@ -433,7 +433,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       emptyTitle: 'Sin entregables seleccionados',
       emptyHint: 'Activa al menos un servicio a la izquierda para calcular el precio y generar el brief.',
       rails: {
-        escrow: 'LaborX (USDC o USDT con escrow)',
+        escrow: 'Hitos 50/50 (USDC o USDT directo)',
         request: 'Request Finance (Factura USDC/USDT)',
         bitwage: 'Bitwage (Transferencia bancaria ACH/SEPA)',
       },
@@ -595,7 +595,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           num: '02',
           title: 'Escrow o factura',
           timing: 'Inicio',
-          desc: 'Proteges el pago en LaborX (USDC/USDT), Request Finance o transferencia ACH/SEPA vía Bitwage.',
+          desc: 'Acordamos el pago por hitos 50/50 (USDC/USDT), Request Finance o transferencia ACH/SEPA vía Bitwage.',
         },
         {
           num: '03',
@@ -623,7 +623,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         desc: 'Ideal para equipos remotos y proyectos internacionales que prefieren liquidación rápida sin comisiones bancarias altas.',
         rows: [
           { label: 'Redes', value: 'Solana, Polygon, Arbitrum, Base' },
-          { label: 'Escrow', value: 'LaborX, Wallet directa' },
+          { label: 'Hitos', value: '50/50, Wallet directa' },
           { label: 'Factura cripto', value: 'Request Finance' },
           { label: 'Acreditación', value: 'Inmediata tras liberación' },
         ],
@@ -657,7 +657,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           q: '¿Cómo funciona el pago con escrow?',
-          a: 'Si usas LaborX, los fondos en USDC/USDT quedan en custodia en smart contract hasta que revisas la entrega y apruebas el hito. También podemos facturar directamente con Request Finance (wallet a wallet) o transferencia ACH/SEPA vía Bitwage.',
+          a: 'Trabajamos por hitos 50/50 (50% al iniciar alcance cerrado y 50% tras revisar la entrega final en USDC/USDT). También facturamos wallet a wallet vía Request Finance o por transferencia ACH/SEPA con Bitwage.',
         },
         {
           q: '¿Qué cubren las 2 rondas de revisión?',
@@ -884,7 +884,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       emptyTitle: 'No deliverables selected',
       emptyHint: 'Toggle at least one service on the left to calculate pricing and generate your brief.',
       rails: {
-        escrow: 'LaborX (USDC or USDT escrow)',
+        escrow: '50/50 Milestones (direct USDC or USDT)',
         request: 'Request Finance (USDC/USDT invoice)',
         bitwage: 'Bitwage (ACH/SEPA bank transfer)',
       },
@@ -1046,7 +1046,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           num: '02',
           title: 'Escrow or invoice',
           timing: 'Kickoff',
-          desc: 'Fund the milestone via LaborX (USDC/USDT), Request Finance, or ACH/SEPA via Bitwage.',
+          desc: 'Fund the 50/50 milestone (USDC/USDT), Request Finance invoice, or ACH/SEPA via Bitwage.',
         },
         {
           num: '03',
@@ -1074,7 +1074,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         desc: 'Built for remote teams and international projects that prefer fast settlement without steep wire fees.',
         rows: [
           { label: 'Networks', value: 'Solana, Polygon, Arbitrum, Base' },
-          { label: 'Escrow', value: 'LaborX, Direct Wallet' },
+          { label: 'Milestones', value: '50/50, Direct Wallet' },
           { label: 'Crypto invoice', value: 'Request Finance' },
           { label: 'Settlement', value: 'Immediate upon release' },
         ],
@@ -1108,7 +1108,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           q: 'How does escrow payment work?',
-          a: 'With LaborX, USDC/USDT funds stay protected in smart-contract escrow until you inspect the deliverable and approve the milestone. Direct wallet invoicing is also available via Request Finance or Bitwage (ACH/SEPA).',
+          a: 'We work on clear 50/50 milestones (50% at kickoff after locked scope and 50% after you inspect the final delivery in USDC/USDT). Direct wallet invoicing via Request Finance and ACH/SEPA via Bitwage are also available.',
         },
         {
           q: 'What do the 2 revision rounds cover?',
